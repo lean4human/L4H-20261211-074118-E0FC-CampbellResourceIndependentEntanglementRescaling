@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-074118-E0FC-CampbellResourceIndependentEntanglementRescaling",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $E$ be a nonnegative real-valued entanglement monotone on the density matrices of all finite-dimensional bipartite systems. Do there always exist a strictly increasing function $gcolon[0,\\infty)\\to[0,\\infty)$ with $g(0)=0$ and a rescaled entanglement monotone $F=g\\circ E$ such that\n$$\n\\mathcal C_F^{\\mathcal D}(\\Lambda)=\\mathcal C_F(\\Lambda)\n\\qquad\\text{for every finite-dimensional bipartite CPTP map }\\Lambda?\n$$\nHere one function $g$ must work for every map and every system size. For $\\Lambda$ acting on $a\\otimes b$, extend it by the identity on the local ancillary systems $a'$ and $b'$ to obtain $\\widetilde\\Lambda$. With respect to the cut $aa'\\mid bb'$, let $\\mathcal S$ be the separable states and $\\mathcal D$ all density matrices on the enlarged system. The two capacities are\n$$\n\\begin{aligned}\n\\mathcal C_F(\\Lambda)&=\\sup_{a',b',\\,\\sigma\\in\\mathcal S} F(\\widetilde\\Lambda(\\sigma)),\\\\\n\\mathcal C_F^{\\mathcal D}(\\Lambda)&=\\sup_{a',b',\\,\\rho\\in\\mathcal D}\n\\bigl(F(\\widetilde\\Lambda(\\rho))-F(\\rho)\\bigr).\n\\end{aligned}\n$$\nBoth suprema allow all finite local ancillary dimensions and are taken in the extended real line.",
+          "title": "Can every entanglement monotone be rescaled to give resource-independent entangling capacity?",
+          "value": "The question asks whether the ordering of entanglement values can be preserved while removing any gain in entangling capacity due to prior entanglement, uniformly over all channels."
+        },
+        "zh": {
+          "statement": "设 $E$ 是定义在所有有限维双体系统的密度矩阵上的非负实值纠缠单调量。是否总存在严格递增函数 $g\\colon[0,\\infty)\\to[0,\\infty)$，满足 $g(0)=0$，使重标定得到的 $F=g\\circ E$ 仍是纠缠单调量，并且\n$$\n\\mathcal C_F^{\\mathcal D}(\\Lambda)=\\mathcal C_F(\\Lambda)\n\\qquad\\text{对每个有限维双体完全正保迹映射 }\\Lambda\\text{ 都成立}?\n$$\n同一个 $g$ 必须适用于所有映射和系统维数。对作用在 $a\\otimes b$ 上的 $\\Lambda$，在局部辅助系统 $a'$ 与 $b'$ 上张量恒等映射，得到扩张 $\\widetilde\\Lambda$。按 $aa'\\mid bb'$ 划分，记扩张系统的可分态集合为 $\\mathcal S$，全体密度矩阵为 $\\mathcal D$。两种容量定义为\n$$\n\\begin{aligned}\n\\mathcal C_F(\\Lambda)&=\\sup_{a',b',\\,\\sigma\\in\\mathcal S} F(\\widetilde\\Lambda(\\sigma)),\\\\\n\\mathcal C_F^{\\mathcal D}(\\Lambda)&=\\sup_{a',b',\\,\\rho\\in\\mathcal D}\n\\bigl(F(\\widetilde\\Lambda(\\rho))-F(\\rho)\\bigr).\n\\end{aligned}\n$$\n两个上确界均遍历任意有限局部辅助维数，在扩展实数中取值。",
+          "title": "能否将每个纠缠单调量重标定为具有资源独立纠缠容量的单调量？",
+          "value": "此问考察能否在保持纠缠取值次序的同时，对所有信道消除已有纠缠对纠缠容量的提升。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Earl T. Campbell"
+        ],
+        "locator": "Appendix B, page nine, final paragraph after Equation B Two. The capacity definitions are in Section One, page two, Equations One and Two.",
+        "path": "README.md",
+        "prior_credit": "Earl T. Campbell posed the rescaling question. TrureTuring established the uniform gap for logarithmic negativity used in the counterexample argument.",
+        "revision": "cf98cbbaef9eaf801861e37ab92142964b4b9924",
+        "sha256": "1da478c0f5ff546a3fef9af957518f2cbc91e1fe41b172e46f1fada4c246c91a"
+      },
+      "state": "preparing",
+      "target_digest": "fb52737e7a657940c4f0b6e2a33d17847ceea533c13a04f1c74c5b312072fb06"
+    }
+  }
 }
