@@ -14,7 +14,7 @@
       "kind": "open-question",
       "reading": {
         "en": {
-          "statement": "Let $E$ be a nonnegative real-valued entanglement monotone on the density matrices of all finite-dimensional bipartite systems. Do there always exist a strictly increasing function $gcolon[0,\\infty)\\to[0,\\infty)$ with $g(0)=0$ and a rescaled entanglement monotone $F=g\\circ E$ such that\n$$\n\\mathcal C_F^{\\mathcal D}(\\Lambda)=\\mathcal C_F(\\Lambda)\n\\qquad\\text{for every finite-dimensional bipartite CPTP map }\\Lambda?\n$$\nHere one function $g$ must work for every map and every system size. For $\\Lambda$ acting on $a\\otimes b$, extend it by the identity on the local ancillary systems $a'$ and $b'$ to obtain $\\widetilde\\Lambda$. With respect to the cut $aa'\\mid bb'$, let $\\mathcal S$ be the separable states and $\\mathcal D$ all density matrices on the enlarged system. The two capacities are\n$$\n\\begin{aligned}\n\\mathcal C_F(\\Lambda)&=\\sup_{a',b',\\,\\sigma\\in\\mathcal S} F(\\widetilde\\Lambda(\\sigma)),\\\\\n\\mathcal C_F^{\\mathcal D}(\\Lambda)&=\\sup_{a',b',\\,\\rho\\in\\mathcal D}\n\\bigl(F(\\widetilde\\Lambda(\\rho))-F(\\rho)\\bigr).\n\\end{aligned}\n$$\nBoth suprema allow all finite local ancillary dimensions and are taken in the extended real line.",
+          "statement": "Let $E$ be a nonnegative real-valued entanglement monotone on the density matrices of all finite-dimensional bipartite systems. Do there always exist a strictly increasing function $g\\colon[0,\\infty)\\to[0,\\infty)$ with $g(0)=0$ and a rescaled entanglement monotone $F=g\\circ E$ such that\n$$\n\\mathcal C_F^{\\mathcal D}(\\Lambda)=\\mathcal C_F(\\Lambda)\n\\qquad\\text{for every finite-dimensional bipartite CPTP map }\\Lambda?\n$$\nHere one function $g$ must work for every map and every system size. For $\\Lambda$ acting on $a\\otimes b$, extend it by the identity on the local ancillary systems $a'$ and $b'$ to obtain $\\widetilde\\Lambda$. With respect to the cut $aa'\\mid bb'$, let $\\mathcal S$ be the separable states and $\\mathcal D$ all density matrices on the enlarged system. The two capacities are\n$$\n\\begin{aligned}\n\\mathcal C_F(\\Lambda)&=\\sup_{a',b',\\,\\sigma\\in\\mathcal S} F(\\widetilde\\Lambda(\\sigma)),\\\\\n\\mathcal C_F^{\\mathcal D}(\\Lambda)&=\\sup_{a',b',\\,\\rho\\in\\mathcal D}\n\\bigl(F(\\widetilde\\Lambda(\\rho))-F(\\rho)\\bigr).\n\\end{aligned}\n$$\nBoth suprema allow all finite local ancillary dimensions and are taken in the extended real line.",
           "title": "Can every entanglement monotone be rescaled to give resource-independent entangling capacity?",
           "value": "The question asks whether the ordering of entanglement values can be preserved while removing any gain in entangling capacity due to prior entanglement, uniformly over all channels."
         },
@@ -31,8 +31,8 @@
         "locator": "Appendix B, page nine, final paragraph after Equation B Two. The capacity definitions are in Section One, page two, Equations One and Two.",
         "path": "README.md",
         "prior_credit": "Earl T. Campbell posed the rescaling question. TrureTuring established the uniform gap for logarithmic negativity used in the counterexample argument.",
-        "revision": "cf98cbbaef9eaf801861e37ab92142964b4b9924",
-        "sha256": "1da478c0f5ff546a3fef9af957518f2cbc91e1fe41b172e46f1fada4c246c91a"
+        "revision": "d385ae277c4d21a6c53c8780957db8b51fd6db3f",
+        "sha256": "1e02efb0c40983a9c4c22382a75efda2d9f2ef7c3aa172159ed8cf2183f20806"
       },
       "state": "preparing",
       "target_digest": "fb52737e7a657940c4f0b6e2a33d17847ceea533c13a04f1c74c5b312072fb06"
