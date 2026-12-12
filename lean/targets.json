@@ -24,6 +24,30 @@
           "value": "此问考察能否在保持纠缠取值次序的同时，对所有信道消除已有纠缠对纠缠容量的提升。"
         }
       },
+      "review": {
+        "boundary_cases": "Each local ancillary dimension can be one, giving a trivial ancillary factor. Density conditions force positive state dimensions. The scale fixes zero and is strictly increasing on the nonnegative ray. The extended real supremum accommodates unbounded capacity.",
+        "correspondence": {
+          "conclusion": "For each permitted measure, there exists a single rescaling for which the resulting monotone has equal assisted and unassisted capacities for every channel on a finite bipartite system.",
+          "correspondence": "The order of measure, rescaling, and channel in Lean implements the scope of the question. The difference of output and input values in the assisted supremum uses the same rescaled measure as the unassisted supremum.",
+          "definitions": "The target represents finite bipartite systems by complex matrices. It uses positive semidefinite states of trace one, finite convex mixtures of product states, finite round deterministic local operations and classical communication, complete finite Kraus families, and extended real suprema.",
+          "hypotheses": "The chosen measure takes nonnegative real values on density matrices, vanishes on separable states, and is nonincreasing under deterministic local operations and classical communication. The rescaling is strictly increasing on nonnegative arguments and fixes zero.",
+          "reviewer": "site-review-LedrPTGIIYNo9UolOnlkwxewryE4fdOdEDj5WFagN_Q",
+          "scope": "The final paragraph of Appendix B poses the inverse rescaling question for entanglement monotones. Equation B One is a hypothesis of the preceding construction that destroys subadditivity. The final observation about strong additivity and the Section Seven questions each have their own scope.",
+          "source_statement": "The final paragraph of Appendix B asks whether an entanglement monotone can always be rescaled to create a resource independent entangling capacity. Section One defines both capacities and Appendix B defines rescaling by composition."
+        },
+        "dependencies": "Mathlib supplies complex matrices, finite sums, order and extended reals. The replacement scopes the complex partial order over the declaration so it is available for the three positive semidefiniteness tests. The TrureTuring result concerns a separate fixed measure claim and is absent from the target dependencies.",
+        "domains": "Principal and ancillary systems have positive finite local dimensions. The finite Kraus family acts on the same principal space at input and output, and ancillary identities act on each local ancillary system.",
+        "evidence": {
+          "audit_sha256": "4328b8dc2c4e6e86b310021a09db5e29302a173ba9e6b8b0ada84b3e019548a7",
+          "owner_pull_request": 2,
+          "proposal_sha256": "143f8936caff54477187ef5d7636a728aabe80fbcd56c5f691e970b450fde1d9"
+        },
+        "nonvacuity": "The zero measure satisfies the monotone conditions. Identity channels satisfy trace preservation, and one dimensional ancillas together with a product density matrix give a feasible input in both suprema.",
+        "preparer": "site-publication-2e6c507f41aa461cbe095ba870213fecbbf1faa6",
+        "reviewer": "site-review-LedrPTGIIYNo9UolOnlkwxewryE4fdOdEDj5WFagN_Q",
+        "source_sha256": "cfa1189f0e75701b7b9d087285832b379a0c5b2b48d87f068475fbdfa3aba30b",
+        "target_digest": "b1bfeb09c4c27f3fa20ba0632502b284a799f78fa985324a22fd4125170d6c67"
+      },
       "source": {
         "authors": [
           "Earl T. Campbell"
@@ -34,7 +58,7 @@
         "revision": "2e6c507f41aa461cbe095ba870213fecbbf1faa6",
         "sha256": "cfa1189f0e75701b7b9d087285832b379a0c5b2b48d87f068475fbdfa3aba30b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b1bfeb09c4c27f3fa20ba0632502b284a799f78fa985324a22fd4125170d6c67"
     }
   }
