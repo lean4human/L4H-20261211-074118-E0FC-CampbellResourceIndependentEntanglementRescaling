@@ -41,7 +41,7 @@ Location: Appendix B, page nine, final paragraph after Equation B Two. The capac
 
 Earl T. Campbell posed the rescaling question. TrureTuring established the uniform gap for logarithmic negativity used in the counterexample argument.
 
-Previous manuscript commit: `cf98cbbaef9eaf801861e37ab92142964b4b9924`
+Previous manuscript commit: `d385ae277c4d21a6c53c8780957db8b51fd6db3f`
 
 ## 中文题面
 

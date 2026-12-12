@@ -1,6 +1,7 @@
 import Mathlib
 
-def wishpool_target_prop : Prop := open scoped ComplexOrder in by
+open scoped ComplexOrder in
+def wishpool_target_prop : Prop := by
   classical
   exact
     let BipMat : ℕ → ℕ → Type := fun a b =>
