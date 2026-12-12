@@ -1,0 +1,135 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A density matrix is positive semidefinite with trace one.",
+      "id": "density",
+      "lean_fragment": "    let BipMat : ℕ → ℕ → Type := fun a b =>\n      Matrix (Fin a × Fin b) (Fin a × Fin b) ℂ\n    let Measure : Type := (a b : ℕ) → BipMat a b → ℝ\n    let density : ∀ {a b : ℕ}, BipMat a b → Prop :=\n      fun {a b} X => Matrix.PosSemidef X ∧ Matrix.trace X = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Separable states are finite convex combinations of products of local density matrices.",
+      "id": "separable",
+      "lean_fragment": "    let separable : ∀ {a b : ℕ}, BipMat a b → Prop :=\n      fun {a b} X =>\n        ∃ (m : ℕ) (p : Fin m → ℝ)\n          (A : Fin m → Matrix (Fin a) (Fin a) ℂ)\n          (B : Fin m → Matrix (Fin b) (Fin b) ℂ),\n          (∀ k, 0 ≤ p k) ∧ Finset.univ.sum p = 1 ∧\n          (∀ k, Matrix.PosSemidef (A k) ∧ Matrix.trace (A k) = 1 ∧\n            Matrix.PosSemidef (B k) ∧ Matrix.trace (B k) = 1) ∧\n          X = Finset.univ.sum (fun k =>\n            (show BipMat a b from fun i j =>\n              (p k : ℂ) * A k i.1 j.1 * B k i.2 j.2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The finite-dimensional formulation includes every finite-round protocol, with outcomes averaged into the final state.",
+      "id": "finite-locc",
+      "lean_fragment": "    let localComplete : ∀ {input output r : ℕ},\n        (Fin r → Matrix (Fin output) (Fin input) ℂ) → Prop :=\n      fun {input output r} K =>\n        Finset.univ.sum (fun k => Matrix.conjTranspose (K k) * K k) = 1\n    let applySingle : ∀ {a b c d : ℕ},\n        Matrix (Fin c × Fin d) (Fin a × Fin b) ℂ → BipMat a b → BipMat c d :=\n      fun {a b c d} L X => L * X * Matrix.conjTranspose L\n    let alice : ∀ {a b c : ℕ},\n        Matrix (Fin c) (Fin a) ℂ → BipMat a b → BipMat c b :=\n      fun {a b c} K X => applySingle\n        (fun (i : Fin c × Fin b) (j : Fin a × Fin b) =>\n          if i.2 = j.2 then K i.1 j.1 else 0) X\n    let bob : ∀ {a b d : ℕ},\n        Matrix (Fin d) (Fin b) ℂ → BipMat a b → BipMat a d :=\n      fun {a b d} K X => applySingle\n        (fun (i : Fin a × Fin d) (j : Fin a × Fin b) =>\n          if i.1 = j.1 then K i.2 j.2 else 0) X\n\n    -- The least relation closed under termination and refinement by either party.\n    -- Branch traces carry the probabilities and summing forgets the classical outcomes.\n    let locc : ∀ {a b c d : ℕ}, BipMat a b → BipMat c d → Prop :=\n      fun {a b c d} X Y =>\n        ∀ (P : ∀ {u v : ℕ}, BipMat u v → BipMat c d → Prop),\n          (∀ Z : BipMat c d, P Z Z) →\n          (∀ (u v uOut r : ℕ)\n            (K : Fin r → Matrix (Fin uOut) (Fin u) ℂ)\n            (Z : BipMat u v) (child : Fin r → BipMat c d),\n            localComplete K → (∀ k, P (alice (K k) Z) (child k)) →\n            P Z (Finset.univ.sum child)) →\n          (∀ (u v vOut r : ℕ)\n            (K : Fin r → Matrix (Fin vOut) (Fin v) ℂ)\n            (Z : BipMat u v) (child : Fin r → BipMat c d),\n            localComplete K → (∀ k, P (bob (K k) Z) (child k)) →\n            P Z (Finset.univ.sum child)) →\n          P X Y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "As in the use of monotonicity in Appendix A, a monotone vanishes on separable states and cannot increase under deterministic local operations and classical communication.",
+      "id": "monotone",
+      "lean_fragment": "    let isMonotone : Measure → Prop :=\n      fun E =>\n        (∀ (a b : ℕ) (X : BipMat a b), density X → 0 ≤ E a b X) ∧\n        (∀ (a b : ℕ) (X : BipMat a b), density X → separable X → E a b X = 0) ∧\n        (∀ (a b c d : ℕ) (X : BipMat a b) (Y : BipMat c d),\n          density X → locc X Y → E c d Y ≤ E a b X)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $E$ be a nonnegative real-valued entanglement monotone on the density matrices of all finite-dimensional bipartite systems. Do there always exist a strictly increasing function $g\\colon[0,\\infty)\\to[0,\\infty)$ with $g(0)=0$ and a rescaled entanglement monotone $F=g\\circ E$ such that",
+      "id": "rescaling",
+      "lean_fragment": "    ∀ E : Measure, isMonotone E →\n      ∃ g : ℝ → ℝ, StrictMonoOn g (Set.Ici (0 : ℝ)) ∧ g 0 = 0 ∧\n        let scaled : Measure := fun a b X => g (E a b X)\n        isMonotone scaled ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Every channel acts on the same principal bipartite system at input and output.",
+      "id": "principal-channel",
+      "lean_fragment": "        ∀ (a b r : ℕ) (K : Fin r → BipMat a b),\n          0 < a → 0 < b →\n          Finset.univ.sum (fun k => Matrix.conjTranspose (K k) * K k) = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $\\Lambda$ acting on $a\\otimes b$, extend it by the identity on the local ancillary systems $a'$ and $b'$ to obtain $\\widetilde\\Lambda$.",
+      "id": "extension",
+      "lean_fragment": "    let extendKraus : ∀ {a b : ℕ} (x y : ℕ),\n        BipMat a b → BipMat (a * x) (b * y) :=\n      fun {a b} x y K i j =>\n        let iA : Fin a × Fin x := finProdFinEquiv.symm i.1\n        let jA : Fin a × Fin x := finProdFinEquiv.symm j.1\n        let iB : Fin b × Fin y := finProdFinEquiv.symm i.2\n        let jB : Fin b × Fin y := finProdFinEquiv.symm j.2\n        if iA.2 = jA.2 ∧ iB.2 = jB.2 then K (iA.1, iB.1) (jA.1, jB.1) else 0\n    let runChannel : ∀ {a b r : ℕ} (x y : ℕ),\n        (Fin r → BipMat a b) → BipMat (a * x) (b * y) → BipMat (a * x) (b * y) :=\n      fun {a b r} x y K X =>\n        Finset.univ.sum (fun k => applySingle (extendKraus x y (K k)) X)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\mathcal C_F(\\Lambda)&=\\sup_{a',b',\\,\\sigma\\in\\mathcal S} F(\\widetilde\\Lambda(\\sigma)),\\\\",
+      "id": "unassisted",
+      "lean_fragment": "    let unassisted : ∀ {a b r : ℕ}, Measure → (Fin r → BipMat a b) → EReal :=\n      fun {a b r} E K =>\n        sSup {v : EReal | ∃ (x y : ℕ) (X : BipMat (a * x) (b * y)),\n          0 < x ∧ 0 < y ∧ density X ∧ separable X ∧\n          v = (E (a * x) (b * y) (runChannel x y K X) : EReal)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\mathcal C_F^{\\mathcal D}(\\Lambda)&=\\sup_{a',b',\\,\\rho\\in\\mathcal D}\n\\bigl(F(\\widetilde\\Lambda(\\rho))-F(\\rho)\\bigr).",
+      "id": "assisted",
+      "lean_fragment": "    let assisted : ∀ {a b r : ℕ}, Measure → (Fin r → BipMat a b) → EReal :=\n      fun {a b r} E K =>\n        sSup {v : EReal | ∃ (x y : ℕ) (X : BipMat (a * x) (b * y)),\n          0 < x ∧ 0 < y ∧ density X ∧\n          v = ((E (a * x) (b * y) (runChannel x y K X) - E (a * x) (b * y) X : ℝ) :\n            EReal)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Both suprema allow all finite local ancillary dimensions and are taken in the extended real line.",
+      "id": "ancillary-domain",
+      "lean_fragment": "    let unassisted : ∀ {a b r : ℕ}, Measure → (Fin r → BipMat a b) → EReal :=\n      fun {a b r} E K =>\n        sSup {v : EReal | ∃ (x y : ℕ) (X : BipMat (a * x) (b * y)),\n          0 < x ∧ 0 < y ∧ density X ∧ separable X ∧\n          v = (E (a * x) (b * y) (runChannel x y K X) : EReal)}\n    let assisted : ∀ {a b r : ℕ}, Measure → (Fin r → BipMat a b) → EReal :=\n      fun {a b r} E K =>\n        sSup {v : EReal | ∃ (x y : ℕ) (X : BipMat (a * x) (b * y)),\n          0 < x ∧ 0 < y ∧ density X ∧\n          v = ((E (a * x) (b * y) (runChannel x y K X) - E (a * x) (b * y) X : ℝ) :\n            EReal)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\mathcal C_F^{\\mathcal D}(\\Lambda)=\\mathcal C_F(\\Lambda)\n\\qquad\\text{for every finite-dimensional bipartite CPTP map }\\Lambda?",
+      "id": "capacity-equality",
+      "lean_fragment": "    ∀ E : Measure, isMonotone E →\n      ∃ g : ℝ → ℝ, StrictMonoOn g (Set.Ici (0 : ℝ)) ∧ g 0 = 0 ∧\n        let scaled : Measure := fun a b X => g (E a b X)\n        isMonotone scaled ∧\n        ∀ (a b r : ℕ) (K : Fin r → BipMat a b),\n          0 < a → 0 < b →\n          Finset.univ.sum (fun k => Matrix.conjTranspose (K k) * K k) = 1 →\n          assisted scaled K = unassisted scaled K",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d385ae277c4d21a6c53c8780957db8b51fd6db3f",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement asks for one strictly increasing, zero preserving rescaling per monotone and tests equality of the assisted and unassisted capacities over all finite local ancillary dimensions.",
+      "credit": "Earl T. Campbell posed the question in the final paragraph of Appendix B. TrureTuring established a uniform separable input bound and an assisted witness for logarithmic negativity in the separate question about all completely positive trace preserving maps.",
+      "motivation": "Prior shared entanglement can increase the entanglement gained from one use of a channel. Campbell asks whether preserving the order of an entanglement measure while changing its scale can eliminate that advantage for every channel.",
+      "statement": "Let $E$ be a nonnegative real-valued entanglement monotone on the density matrices of all finite-dimensional bipartite systems. Do there always exist a strictly increasing function $g\\colon[0,\\infty)\\to[0,\\infty)$ with $g(0)=0$ and a rescaled entanglement monotone $F=g\\circ E$ such that\n$$\n\\mathcal C_F^{\\mathcal D}(\\Lambda)=\\mathcal C_F(\\Lambda)\n\\qquad\\text{for every finite-dimensional bipartite CPTP map }\\Lambda?\n$$\nHere one function $g$ must work for every map and every system size. For $\\Lambda$ acting on $a\\otimes b$, extend it by the identity on the local ancillary systems $a'$ and $b'$ to obtain $\\widetilde\\Lambda$. With respect to the cut $aa'\\mid bb'$, let $\\mathcal S$ be the separable states and $\\mathcal D$ all density matrices on the enlarged system. The two capacities are\n$$\n\\begin{aligned}\n\\mathcal C_F(\\Lambda)&=\\sup_{a',b',\\,\\sigma\\in\\mathcal S} F(\\widetilde\\Lambda(\\sigma)),\\\\\n\\mathcal C_F^{\\mathcal D}(\\Lambda)&=\\sup_{a',b',\\,\\rho\\in\\mathcal D}\n\\bigl(F(\\widetilde\\Lambda(\\rho))-F(\\rho)\\bigr).\n\\end{aligned}\n$$\nBoth suprema allow all finite local ancillary dimensions and are taken in the extended real line.",
+      "title": "Can every entanglement monotone be rescaled to give resource-independent entangling capacity?"
+    },
+    "zh": {
+      "contribution": "形式化命题要求为每种纠缠单调量选取一个严格递增且保持零点的重标定，并比较允许任意有限维局部辅助系统时的有辅助容量和无辅助容量。",
+      "credit": "厄尔·T·坎贝尔在附录 B 末段提出本题。TrureTuring 针对另一道固定对数负性的完全正保迹映射问题，给出了可分输入的一致上界和一个有辅助容量的见证。",
+      "motivation": "预先共享的纠缠可能提高单次使用信道获得的纠缠增量。坎贝尔询问，能否在保持纠缠取值次序的同时改变度量尺度，从而对所有信道消除这种优势。",
+      "statement": "设 $E$ 是定义在所有有限维双体系统的密度矩阵上的非负实值纠缠单调量。是否总存在严格递增函数 $g\\colon[0,\\infty)\\to[0,\\infty)$，满足 $g(0)=0$，使重标定得到的 $F=g\\circ E$ 仍是纠缠单调量，并且\n$$\n\\mathcal C_F^{\\mathcal D}(\\Lambda)=\\mathcal C_F(\\Lambda)\n\\qquad\\text{对每个有限维双体完全正保迹映射 }\\Lambda\\text{ 都成立}?\n$$\n同一个 $g$ 必须适用于所有映射和系统维数。对作用在 $a\\otimes b$ 上的 $\\Lambda$，在局部辅助系统 $a'$ 与 $b'$ 上张量恒等映射，得到扩张 $\\widetilde\\Lambda$。按 $aa'\\mid bb'$ 划分，记扩张系统的可分态集合为 $\\mathcal S$，全体密度矩阵为 $\\mathcal D$。两种容量定义为\n$$\n\\begin{aligned}\n\\mathcal C_F(\\Lambda)&=\\sup_{a',b',\\,\\sigma\\in\\mathcal S} F(\\widetilde\\Lambda(\\sigma)),\\\\\n\\mathcal C_F^{\\mathcal D}(\\Lambda)&=\\sup_{a',b',\\,\\rho\\in\\mathcal D}\n\\bigl(F(\\widetilde\\Lambda(\\rho))-F(\\rho)\\bigr).\n\\end{aligned}\n$$\n两个上确界均遍历任意有限局部辅助维数，在扩展实数中取值。",
+      "title": "能否将每个纠缠单调量重标定为具有资源独立纠缠容量的单调量？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-074118-E0FC-CampbellResourceIndependentEntanglementRescaling",
+  "review_scope": {
+    "boundary_cases": "One dimensional ancillary factors model trivial ancillas. Increasing rescalings fix zero, and the restricted monotonicity of the real domain extension makes negative arguments irrelevant on density matrices. The extended real suprema include unbounded capacities.",
+    "correspondence": {
+      "conclusion": "For each permitted measure, there exists a single rescaling for which the resulting monotone has equal assisted and unassisted capacities for every channel on a finite bipartite system.",
+      "correspondence": "The order of measure, rescaling, and channel in Lean implements the scope of the question. The difference of output and input values in the assisted supremum uses the same rescaled measure as the unassisted supremum.",
+      "definitions": "The target uses complex density matrices, finite mixtures of product density matrices, deterministic finite round local operations and classical communication, finite Kraus representations of channels, and the two extended real suprema.",
+      "hypotheses": "The chosen measure takes nonnegative real values on density matrices, vanishes on separable states, and is nonincreasing under deterministic local operations and classical communication. The rescaling is strictly increasing on nonnegative arguments and fixes zero.",
+      "reviewer": "site-review-2v0fU_YL3XR-3d6kbj4NNKT28qG2_Nncx8TryqeUQU4",
+      "scope": "The registration concerns Campbell’s inverse question in Appendix B. The doubling assumption in Equation B One supports the earlier construction that destroys subadditivity. The rescaling existence question quantifies over monotones without that auxiliary hypothesis.",
+      "source_statement": "The final paragraph of Appendix B asks whether an entanglement monotone can always be rescaled to create a resource independent entangling capacity. Section One defines both capacities and Appendix B defines rescaling by composition."
+    },
+    "dependencies": "The target uses Mathlib for finite sums, complex matrices, positive semidefiniteness, real order, and the extended real line. The fixed TrureTuring result concerns logarithmic negativity with its original scale.",
+    "domains": "Principal and ancillary systems have positive finite local dimensions. The finite Kraus family acts on the same principal space at input and output, and ancillary identities act on each local ancillary system.",
+    "nonvacuity": "The zero measure satisfies the monotone conditions. Identity channels satisfy trace preservation, and one dimensional ancillas together with a product density matrix give a feasible input in both suprema.",
+    "preparer": "site-publication-d385ae277c4d21a6c53c8780957db8b51fd6db3f",
+    "reviewer": "site-review-2v0fU_YL3XR-3d6kbj4NNKT28qG2_Nncx8TryqeUQU4",
+    "source_sha256": "1e02efb0c40983a9c4c22382a75efda2d9f2ef7c3aa172159ed8cf2183f20806",
+    "target_digest": "fb52737e7a657940c4f0b6e2a33d17847ceea533c13a04f1c74c5b312072fb06"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Earl T. Campbell"
+    ],
+    "locator": "Appendix B, page nine, final paragraph after Equation B Two. The capacity definitions are in Section One, page two, Equations One and Two.",
+    "path": "README.md",
+    "prior_credit": "Earl T. Campbell posed the rescaling question. TrureTuring established the uniform gap for logarithmic negativity used in the counterexample argument.",
+    "revision": "d385ae277c4d21a6c53c8780957db8b51fd6db3f",
+    "sha256": "1e02efb0c40983a9c4c22382a75efda2d9f2ef7c3aa172159ed8cf2183f20806"
+  },
+  "source_digest": "1e02efb0c40983a9c4c22382a75efda2d9f2ef7c3aa172159ed8cf2183f20806",
+  "sources": {
+    "README.md": {
+      "sha256": "1e02efb0c40983a9c4c22382a75efda2d9f2ef7c3aa172159ed8cf2183f20806"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := open scoped ComplexOrder in by\n  classical\n  exact\n    let BipMat : ℕ → ℕ → Type := fun a b =>\n      Matrix (Fin a × Fin b) (Fin a × Fin b) ℂ\n    let Measure : Type := (a b : ℕ) → BipMat a b → ℝ\n    let density : ∀ {a b : ℕ}, BipMat a b → Prop :=\n      fun {a b} X => Matrix.PosSemidef X ∧ Matrix.trace X = 1\n    let separable : ∀ {a b : ℕ}, BipMat a b → Prop :=\n      fun {a b} X =>\n        ∃ (m : ℕ) (p : Fin m → ℝ)\n          (A : Fin m → Matrix (Fin a) (Fin a) ℂ)\n          (B : Fin m → Matrix (Fin b) (Fin b) ℂ),\n          (∀ k, 0 ≤ p k) ∧ Finset.univ.sum p = 1 ∧\n          (∀ k, Matrix.PosSemidef (A k) ∧ Matrix.trace (A k) = 1 ∧\n            Matrix.PosSemidef (B k) ∧ Matrix.trace (B k) = 1) ∧\n          X = Finset.univ.sum (fun k =>\n            (show BipMat a b from fun i j =>\n              (p k : ℂ) * A k i.1 j.1 * B k i.2 j.2))\n\n    let localComplete : ∀ {input output r : ℕ},\n        (Fin r → Matrix (Fin output) (Fin input) ℂ) → Prop :=\n      fun {input output r} K =>\n        Finset.univ.sum (fun k => Matrix.conjTranspose (K k) * K k) = 1\n    let applySingle : ∀ {a b c d : ℕ},\n        Matrix (Fin c × Fin d) (Fin a × Fin b) ℂ → BipMat a b → BipMat c d :=\n      fun {a b c d} L X => L * X * Matrix.conjTranspose L\n    let alice : ∀ {a b c : ℕ},\n        Matrix (Fin c) (Fin a) ℂ → BipMat a b → BipMat c b :=\n      fun {a b c} K X => applySingle\n        (fun (i : Fin c × Fin b) (j : Fin a × Fin b) =>\n          if i.2 = j.2 then K i.1 j.1 else 0) X\n    let bob : ∀ {a b d : ℕ},\n        Matrix (Fin d) (Fin b) ℂ → BipMat a b → BipMat a d :=\n      fun {a b d} K X => applySingle\n        (fun (i : Fin a × Fin d) (j : Fin a × Fin b) =>\n          if i.1 = j.1 then K i.2 j.2 else 0) X\n\n    -- The least relation closed under termination and refinement by either party.\n    -- Branch traces carry the probabilities and summing forgets the classical outcomes.\n    let locc : ∀ {a b c d : ℕ}, BipMat a b → BipMat c d → Prop :=\n      fun {a b c d} X Y =>\n        ∀ (P : ∀ {u v : ℕ}, BipMat u v → BipMat c d → Prop),\n          (∀ Z : BipMat c d, P Z Z) →\n          (∀ (u v uOut r : ℕ)\n            (K : Fin r → Matrix (Fin uOut) (Fin u) ℂ)\n            (Z : BipMat u v) (child : Fin r → BipMat c d),\n            localComplete K → (∀ k, P (alice (K k) Z) (child k)) →\n            P Z (Finset.univ.sum child)) →\n          (∀ (u v vOut r : ℕ)\n            (K : Fin r → Matrix (Fin vOut) (Fin v) ℂ)\n            (Z : BipMat u v) (child : Fin r → BipMat c d),\n            localComplete K → (∀ k, P (bob (K k) Z) (child k)) →\n            P Z (Finset.univ.sum child)) →\n          P X Y\n    let isMonotone : Measure → Prop :=\n      fun E =>\n        (∀ (a b : ℕ) (X : BipMat a b), density X → 0 ≤ E a b X) ∧\n        (∀ (a b : ℕ) (X : BipMat a b), density X → separable X → E a b X = 0) ∧\n        (∀ (a b c d : ℕ) (X : BipMat a b) (Y : BipMat c d),\n          density X → locc X Y → E c d Y ≤ E a b X)\n\n    let extendKraus : ∀ {a b : ℕ} (x y : ℕ),\n        BipMat a b → BipMat (a * x) (b * y) :=\n      fun {a b} x y K i j =>\n        let iA : Fin a × Fin x := finProdFinEquiv.symm i.1\n        let jA : Fin a × Fin x := finProdFinEquiv.symm j.1\n        let iB : Fin b × Fin y := finProdFinEquiv.symm i.2\n        let jB : Fin b × Fin y := finProdFinEquiv.symm j.2\n        if iA.2 = jA.2 ∧ iB.2 = jB.2 then K (iA.1, iB.1) (jA.1, jB.1) else 0\n    let runChannel : ∀ {a b r : ℕ} (x y : ℕ),\n        (Fin r → BipMat a b) → BipMat (a * x) (b * y) → BipMat (a * x) (b * y) :=\n      fun {a b r} x y K X =>\n        Finset.univ.sum (fun k => applySingle (extendKraus x y (K k)) X)\n    let unassisted : ∀ {a b r : ℕ}, Measure → (Fin r → BipMat a b) → EReal :=\n      fun {a b r} E K =>\n        sSup {v : EReal | ∃ (x y : ℕ) (X : BipMat (a * x) (b * y)),\n          0 < x ∧ 0 < y ∧ density X ∧ separable X ∧\n          v = (E (a * x) (b * y) (runChannel x y K X) : EReal)}\n    let assisted : ∀ {a b r : ℕ}, Measure → (Fin r → BipMat a b) → EReal :=\n      fun {a b r} E K =>\n        sSup {v : EReal | ∃ (x y : ℕ) (X : BipMat (a * x) (b * y)),\n          0 < x ∧ 0 < y ∧ density X ∧\n          v = ((E (a * x) (b * y) (runChannel x y K X) - E (a * x) (b * y) X : ℝ) :\n            EReal)}\n\n    ∀ E : Measure, isMonotone E →\n      ∃ g : ℝ → ℝ, StrictMonoOn g (Set.Ici (0 : ℝ)) ∧ g 0 = 0 ∧\n        let scaled : Measure := fun a b X => g (E a b X)\n        isMonotone scaled ∧\n        ∀ (a b r : ℕ) (K : Fin r → BipMat a b),\n          0 < a → 0 < b →\n          Finset.univ.sum (fun k => Matrix.conjTranspose (K k) * K k) = 1 →\n          assisted scaled K = unassisted scaled K\n",
+    "state": "preparing",
+    "target_digest": "fb52737e7a657940c4f0b6e2a33d17847ceea533c13a04f1c74c5b312072fb06"
+  },
+  "target_id": "proposition"
+}
