@@ -31,11 +31,11 @@
         "locator": "Appendix B, page nine, final paragraph after Equation B Two. The capacity definitions are in Section One, page two, Equations One and Two.",
         "path": "README.md",
         "prior_credit": "Earl T. Campbell posed the rescaling question. TrureTuring established the uniform gap for logarithmic negativity used in the counterexample argument.",
-        "revision": "d385ae277c4d21a6c53c8780957db8b51fd6db3f",
-        "sha256": "1e02efb0c40983a9c4c22382a75efda2d9f2ef7c3aa172159ed8cf2183f20806"
+        "revision": "2e6c507f41aa461cbe095ba870213fecbbf1faa6",
+        "sha256": "cfa1189f0e75701b7b9d087285832b379a0c5b2b48d87f068475fbdfa3aba30b"
       },
       "state": "preparing",
-      "target_digest": "fb52737e7a657940c4f0b6e2a33d17847ceea533c13a04f1c74c5b312072fb06"
+      "target_digest": "b1bfeb09c4c27f3fa20ba0632502b284a799f78fa985324a22fd4125170d6c67"
     }
   }
 }
